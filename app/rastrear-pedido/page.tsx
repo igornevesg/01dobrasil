@@ -1,0 +1,1 @@
+export default function Page(){return <article className="legal"><h1>Rastrear Pedido</h1><p>Como os pedidos são finalizados pelo WhatsApp, solicite o código de rastreio diretamente no atendimento.</p><a className="btn" href="https://wa.me/5538984239405">Falar com o atendimento</a></article>}

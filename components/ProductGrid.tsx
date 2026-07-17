@@ -1,0 +1,1 @@
+import type{Product}from '@/lib/products';import ProductCard from './ProductCard';export default function ProductGrid({items}:{items:Product[]}){return <div className="grid">{items.map(p=><ProductCard key={p.handle} p={p}/>)}</div>}
