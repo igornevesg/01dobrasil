@@ -13,4 +13,3 @@ Os produtos estão em `lib/products.json`, gerados do CSV Shopify enviado.
 
 ## Segurança
 Headers de CSP, anti-iframe, nosniff, referrer policy e permissions policy configurados em `next.config.ts`. Nenhum HTML do CSV é renderizado diretamente; descrições foram convertidas para texto.
-# 01dobrasil
