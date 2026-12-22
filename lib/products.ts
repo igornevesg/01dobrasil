@@ -7,10 +7,12 @@ export type Variant={
   compareAt:number|null;
   image:string|null;
   available:boolean;
+  stock?:number;
 };
 
 export type Product={
   handle:string;
+  quote?:boolean;
   title:string;
   description:string;
   vendor:string;
@@ -21,7 +23,7 @@ export type Product={
   seoDescription:string;
 };
 
-export const products=data as Product[];
+export const products=(data as Product[]).slice().sort((a,b)=>Number(b.variants.some(v=>v.stock!==0))-Number(a.variants.some(v=>v.stock!==0)));
 
 export const perfumeCollections=[
   {slug:'perfumes-arabes',name:'Perfumes Árabes'},
@@ -99,6 +101,7 @@ const isCosmetic=(product:Product)=>isBodySplash(product)||isMoisturizer(product
 
 export function productsForCollection(slug:string):Product[]{
   switch(slug){
+    case 'kits-para-presentear': return products.filter(p=>normalize(p.title).startsWith('kit '));
     case 'perfumes':
       return products.filter(isPerfume);
     case 'perfumes-arabes':
